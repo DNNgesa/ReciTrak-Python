@@ -16,3 +16,8 @@ A Command-Line Interface (CLI) application for managing **Restaurants**, **Suppl
   - `kra_pin`: Validates standard Kenyan KRA PIN format (`^[PA]\d{9}[A-Z]$`, e.g., `P051234567X`) and normalizes input to uppercase.
   - `business_name`: Ensures a non-empty, trimmed string.
   - `po_box`: Ensures a non-empty, trimmed postal address string.
+
+### 3. `Restaurant` Child Class (`restaurant.py`)
+- **Inheritance (`Restaurant(Organization)`):** Inherits `org_id`, `kra_pin`, `business_name`, and `po_box` validation from `Organization` using `super().__init__()`.
+- **Multiple Cuisine Types (`cuisine_types`):** Encapsulates a validated list of non-empty cuisine types and provides `add_cuisine()` to add more cuisines without duplicates.
+- **Automatic Numbered Branches:** Initializes every new restaurant with `["Branch 1"]` and provides `add_branch()` to automatically generate sequential branches (`Branch 2`, `Branch 3`, etc.).

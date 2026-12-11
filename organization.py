@@ -3,7 +3,6 @@ from datetime import datetime
 
 
 class Organization:
-    """Parent class for Restaurants and Suppliers."""
 
     def __init__(self, kra_pin, business_name, po_box, org_id=None):
         self.org_id = org_id or datetime.now().strftime("%Y%m%d%H%M%S%f")

@@ -26,6 +26,7 @@ A Command-Line Interface (CLI) application for managing **Restaurants**, **Suppl
 - **Inheritance (`Supplier(Organization)`):** Inherits `org_id`, `kra_pin`, `business_name`, and `po_box` validation from `Organization` via `super().__init__()`.
 - **Multiple Supply Categories (`supply_categories`):** Mirrors `Restaurant.cuisine_types` by encapsulating a validated, duplicate-free list of supply categories and providing `add_category()`.
 - **Encapsulation (`lead_time_hours`):** Validates via `@property` and `@lead_time_hours.setter` that delivery lead time is a non-negative integer in hours (defaulting to `24` hours).
+- **Automatic Numbered Depots (`depot`):** Initializes every new supplier with `["Depot 1"]` and provides `add_depot()` to automatically generate sequential depots (`Depot 2`, `Depot 3`, etc.).
 
 ### 5. `MenuItem` & `RestaurantMenuItem` Many-to-Many Architecture (`menu_item.py`, `restaurant_menu_item.py`)
 

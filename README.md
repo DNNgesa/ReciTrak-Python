@@ -21,3 +21,8 @@ A Command-Line Interface (CLI) application for managing **Restaurants**, **Suppl
 - **Inheritance (`Restaurant(Organization)`):** Inherits `org_id`, `kra_pin`, `business_name`, and `po_box` validation from `Organization` using `super().__init__()`.
 - **Multiple Cuisine Types (`cuisine_types`):** Encapsulates a validated list of non-empty cuisine types and provides `add_cuisine()` to add more cuisines without duplicates.
 - **Automatic Numbered Branches:** Initializes every new restaurant with `["Branch 1"]` and provides `add_branch()` to automatically generate sequential branches (`Branch 2`, `Branch 3`, etc.).
+
+### 4. `Supplier` Child Class (`supplier.py`)
+- **Inheritance (`Supplier(Organization)`):** Inherits `org_id`, `kra_pin`, `business_name`, and `po_box` validation from `Organization` via `super().__init__()`.
+- **Multiple Supply Categories (`supply_categories`):** Mirrors `Restaurant.cuisine_types` by encapsulating a validated, duplicate-free list of supply categories and providing `add_category()`.
+- **Encapsulation (`lead_time_hours`):** Validates via `@property` and `@lead_time_hours.setter` that delivery lead time is a non-negative integer in hours (defaulting to `24` hours).

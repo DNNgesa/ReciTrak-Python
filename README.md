@@ -26,3 +26,18 @@ A Command-Line Interface (CLI) application for managing **Restaurants**, **Suppl
 - **Inheritance (`Supplier(Organization)`):** Inherits `org_id`, `kra_pin`, `business_name`, and `po_box` validation from `Organization` via `super().__init__()`.
 - **Multiple Supply Categories (`supply_categories`):** Mirrors `Restaurant.cuisine_types` by encapsulating a validated, duplicate-free list of supply categories and providing `add_category()`.
 - **Encapsulation (`lead_time_hours`):** Validates via `@property` and `@lead_time_hours.setter` that delivery lead time is a non-negative integer in hours (defaulting to `24` hours).
+
+### 5. `MenuItem` & `RestaurantMenuItem` Many-to-Many Architecture (`menu_item.py`, `restaurant_menu_item.py`)
+
+Designing how menu items behave across multiple restaurants and branches: **the same dish (e.g., *Chicken Pilau*) can be offered by multiple restaurants and branches, yet each restaurant needs full control over its own pricing and menu categorization without duplicating core dish data.**
+
+#### Architectural Breakdown
+- **Shared Dish Catalog (`MenuItem` in `menu_item.py`):**
+  - Stores only the core, reusable dish identity (`item_id` and `name`), ensuring a dish is created once and referenced cleanly across the system.
+  - Encapsulates `name` via `@property` validation to prevent blank entries and automatically assigns a unique timestamp `item_id` when newly created while preserving saved IDs when reloaded.
+- **Many-to-Many Relationship(`RestaurantMenuItem` in `restaurant_menu_item.py`):**
+  - Connects a specific `Restaurant` (`restaurant_id`) and `branch` (defaulting to `"Branch 1"`) to a shared `MenuItem` (`item_id`), establishing a true **Many-to-Many relationship** between `Restaurant` and `MenuItem`.
+  - **Unique Listing Identifier (`menu_item_id`):** Assigns each menu listing its own chronological timestamp ID (`menu_item_id`), making individual menu entries easy to look up, update, or remove without ambiguity.
+  - **Restaurant-Specific Pricing (`@price.setter`):** Validates that each restaurant's price is a non-negative numeric value rounded to two decimal places (`KES`), allowing different restaurants or branches to price the same dish independently.
+  - **Flexible Multi-Category Tagging (`@categories.setter` & `add_category()`):** Accepts a single category or a collection of categories, strips whitespace, removes duplicates, and allows restaurants to append additional categories (e.g., *Lunch*, *Chef Special*, *Gluten-Free*) dynamically.
+

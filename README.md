@@ -42,3 +42,15 @@ Designing how menu items behave across multiple restaurants and branches: **the 
   - **Restaurant-Specific Pricing (`@price.setter`):** Validates that each restaurant's price is a non-negative numeric value rounded to two decimal places (`KES`), allowing different restaurants or branches to price the same dish independently.
   - **Flexible Multi-Category Tagging (`@categories.setter` & `add_category()`):** Accepts a single category or a collection of categories, strips whitespace, removes duplicates, and allows restaurants to append additional categories (e.g., *Lunch*, *Chef Special*, *Gluten-Free*) dynamically.
 
+### 5. Shared `SupplyItem` & `SupplierItem` Many-to-Many Architecture (`supply_item.py`, `supplier_item.py`)
+
+Procurement across multiple suppliers and depots: **the same standardized product (e.g., *Brookside Fresh Milk — 500 ml*) can be stocked by multiple suppliers and depots, yet each supplier sets their own price without duplicating core product specifications.**
+
+#### Architectural Breakdown
+- **Shared Wholesale Catalog (`SupplyItem` in `supply_item.py`):**
+  - Defines each standardized supply product once (`supply_item_id`, `brand_name`, `item_name`, `measurement`, `unit`, `category`), ensuring consistent product specs across the entire system.
+  - Encapsulates all attributes via `@property` validation—blocking blank brand names, item names, units (e.g., *ml*, *kg*, *g*, *pcs*), or categories, while enforcing positive numeric quantities for `measurement` (e.g., `500`) and assigning a unique timestamp `supply_item_id`.
+- **Supplier Price & Depot Listing (`SupplierItem` in `supplier_item.py`):**
+  - Connects a specific `Supplier` (`supplier_id`) and `depot` (defaulting to `"Depot 1"`) to a shared `SupplyItem` (`supply_item_id`), establishing a true **Many-to-Many relationship** between `Supplier` and `SupplyItem`.
+  - **Unique Listing Identifier (`listing_id`):** Assigns each supplier listing its own chronological timestamp ID (`listing_id`), making individual depot listings easy to look up, update, or remove without ambiguity.
+  - **Supplier-Specific Pricing (`@price.setter`):** Validates that each supplier's price is a non-negative numeric value rounded to two decimal places (`KES`), allowing different suppliers or depots to price the same item independently.

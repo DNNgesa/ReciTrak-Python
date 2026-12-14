@@ -2,8 +2,6 @@ def prepare_order(restaurant_menu_item, recipe_items, branch_inventory, order_qu
     """Scales bulk or single-serving recipes per portion and deducts stock from that branch's inventory."""
     if isinstance(order_quantity, bool) or not isinstance(order_quantity, int) or order_quantity <= 0:
         raise ValueError("Order quantity cannot be zero or negative.")
-    if isinstance(portion_size, bool) or not isinstance(portion_size, (int, float)) or portion_size <= 0:
-        raise ValueError("Portion size multiplier must be greater than zero (e.g., 0.5, 1.0, 1.5).")
 
     dish_recipe = [
         item for item in recipe_items

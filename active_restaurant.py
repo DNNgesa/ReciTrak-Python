@@ -233,9 +233,9 @@ def manage_kitchen_and_production(data):
                 continue
             try:
                 order_qty = int(input("Order Quantity (number of portions, default 1): ") or 1)
-                prepare_order(menu_listing, data["recipe_items"], data["restaurant_inventory"], order_quantity=order_qty, portion_size=portion_size)
+                prepare_order(menu_listing, data["recipe_items"], data["restaurant_inventory"], order_quantity=order_qty)
                 save_db(data)
-                print(f"Order prepared ({order_qty} x {portion_size} portion)! Branch stock deducted.")
+                print(f"Order prepared ({order_qty} portions)! Branch stock deducted.")
             except ValueError as err:
                 print(f"Production Error: {err}")
 

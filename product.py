@@ -1,9 +1,9 @@
 from datetime import datetime
 
-class SupplyItem:
+class Product:
 
-    def __init__(self, brand_name, item_name, measurement, unit, category, supply_item_id=None):
-        self.supply_item_id = supply_item_id or datetime.now().strftime("%Y%m%d%H%M%S%f")
+    def __init__(self, brand_name, item_name, measurement, unit, category, product_id=None):
+        self.product_id = product_id or datetime.now().strftime("%Y%m%d%H%M%S%f")
         self.brand_name = brand_name
         self.item_name = item_name
         self.measurement = measurement
@@ -66,6 +66,6 @@ class SupplyItem:
 
     def __str__(self):
         return (
-            f"[{self.supply_item_id}] {self.brand_name} - {self.item_name} "
+            f"[{self.product_id}] {self.brand_name} - {self.item_name} "
             f"[{self.category}] ({self.measurement} {self.unit})"
         )

@@ -54,3 +54,32 @@ Procurement across multiple suppliers and depots: **the same standardized produc
   - Connects a specific `Supplier` (`supplier_id`) and `depot` (defaulting to `"Depot 1"`) to a shared `Product` (`product_id`), establishing a true **Many-to-Many relationship** between `Supplier` and `Product`.
   - **Composite Natural Key (`supplier_id`, `depot`, `product_id`):** Uniquely identifies each product stocked at a specific supplier depot without redundant surrogate IDs.
   - **Supplier-Specific Pricing & Inventory (`@price.setter` & `@quantity_in_stock.setter`):** Validates `KES` pricing (rounded to two decimal places) and stock quantities per depot, enabling real-time depot inventory lookups and cross-supplier price comparisons.
+
+### 7. Branch-Level `RestaurantInventory` Management (`restaurant_inventory.py`)
+
+Managing kitchen operations across multiple restaurant branches requires tracking ingredient stock separately at each branch while referencing the shared `Product` catalog.
+
+#### Architectural Breakdown
+- **Branch Stock & Reorder Thresholds (`RestaurantInventory` in `restaurant_inventory.py`):**
+  - Links a specific `Restaurant` (`restaurant_id`) and `branch` (defaulting to `"Branch 1"`) to a shared `Product` (`product_id`) via the composite key `(restaurant_id, branch, product_id)`.
+  - **Encapsulation (`@quantity_in_stock.setter` & `@reorder_level.setter`):** Enforces numeric stock counts and reorder thresholds per branch.
+  - **Operational Inventory Methods:** Provides `restock(amount)` for receiving supplier deliveries, `consume(amount)` (with insufficient-stock protection) for kitchen usage, and `is_low_stock()` to flag branches needing replenishment.
+
+### 8. Branch-Specific Recipe & Bulk Yield Composition (`recipe_manager.py`)
+
+Different restaurants and even different branches of the same restaurant often prepare the same dish using their own proprietary ingredients, batch sizes, and portion yields. Linking recipes directly to `RestaurantMenuItem` (`menu_item_id`) ensures each branch maintains independent recipe formulations.
+
+#### Architectural Breakdown
+- **Branch-Specific Recipe Mapping (`RecipeItem` in `recipe_manager.py`):**
+  - Links a specific branch's `RestaurantMenuItem` (`menu_item_id`) to a wholesale `Product` (`product_id`), establishing a **Many-to-Many relationship** where one dish uses multiple ingredients and one ingredient is shared across multiple dishes.
+  - **Batch Quantity & Portion Yield Encapsulation (`@quantity_required.setter` & `@portion_yield.setter`):** Supports both single-serving recipes (`portion_yield=1`) and bulk batch recipes (e.g., `portion_yield=5`), validating positive ingredient quantities and yields.
+
+### 9. Kitchen Production & Stock Deduction (`restaurant_production_manager.py`)
+
+Separating order execution from recipe definitions keeps business logic modular and ensures branch stock stays accurate during kitchen service.
+
+#### Architectural Breakdown
+- **Order Preparation Engine (`prepare_order()` in `restaurant_production_manager.py`):**
+  - Connects `RestaurantMenuItem` → `RecipeItem` → `RestaurantInventory` strictly for that order's restaurant and branch.
+  - **Bulk-to-Portion Scaling:** Calculates exact per-order ingredient usage via `(quantity_required / portion_yield) * order_quantity * portion_size`, accurately deducting single-plate orders (`order_quantity=1`) from bulk batch recipes (`portion_yield=5`) as well as half (`0.5`) or large (`1.5`) portions.
+  - **All-or-Nothing Stock Verification:** Validates that all required ingredients exist in that branch's inventory in sufficient quantities before calling `consume()`, preventing partial deductions if any ingredient is short.

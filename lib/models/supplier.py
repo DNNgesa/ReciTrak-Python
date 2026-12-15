@@ -1,4 +1,6 @@
 from lib.models.organization import Organization
+from lib.utils.validators import validate_greaterthan_zero
+
 
 class Supplier(Organization):
     def __init__(self, kra_pin, business_name, po_box, location, lead_time_hours=24, depot=None):
@@ -17,9 +19,7 @@ class Supplier(Organization):
 
     @lead_time_hours.setter
     def lead_time_hours(self, value):
-        if isinstance(value, bool) or not isinstance(value, int) or value < 0:
-            raise ValueError("Lead time cannot be negative.")
-        self._lead_time_hours = value
+        self._lead_time_hours = validate_greaterthan_zero(value, "Lead time")
 
     def add_depot(self, location):
         if location is None or not str(location).strip():

@@ -1,4 +1,4 @@
-from lib.utils.validators import validate_kra_pin
+from lib.utils.validators import validate_kra_pin, validate_po_box
 
 class Organization:
 
@@ -31,9 +31,7 @@ class Organization:
 
     @po_box.setter
     def po_box(self, value):
-        if value is None or not str(value).strip():
-            raise ValueError("P.O. Box cannot be empty.")
-        self._po_box = str(value).strip()
+        self._po_box = validate_po_box(value)
 
     def __str__(self):
         return f"[{self.kra_pin}] {self.business_name} | P.O. Box: {self.po_box}"

@@ -36,7 +36,7 @@ class Recipe:
         if unit is None or not str(unit).strip():
             raise ValueError("Unit of measurement cannot be empty.")
 
-        valid_qty = validate_greaterthan_zero(quantity_required, "Servings")
+        valid_qty = validate_greaterthan_zero(quantity_required, "Quantity Required")
         self.ingredients[str(item_name).strip()] = {
             "quantity": int(valid_qty) if float(valid_qty).is_integer() else round(float(valid_qty), 4),
             "unit": str(unit).strip(),

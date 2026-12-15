@@ -33,15 +33,7 @@ class MenuItem:
 
     @price.setter
     def price(self, value):
-        if isinstance(value, bool):
-            raise ValueError("Price must be a valid number.")
-        try:
-            numeric_price = float(value)
-        except (TypeError, ValueError):
-            raise ValueError("Price must be a valid number.")
-        if numeric_price < 0:
-            raise ValueError("Price cannot be negative.")
-        self._price = round(numeric_price, 2)
+        self._price = round(float(validate_greaterthan_zero(value, "Price")), 2)
 
     @property
     def serving_portions(self):

@@ -6,7 +6,8 @@
       "po_box": "12345-00100",
       "branches": [
         "Branch 1 (Highridge)",
-        "Branch 2 (Westlands)"
+        "Branch 2 (Westlands)",
+        "Branch 3 (Thigiri Ridge)"
       ]
     }
   ],
@@ -157,36 +158,43 @@
   "restaurant_inventory": [
     {
       "item_name": "Basmati Rice",
+      "unit": "kg",
       "quantity_in_stock": 12,
       "reorder_level": 4
     },
     {
       "item_name": "Chicken Breast",
-      "quantity_in_stock": 3,
-      "reorder_level": 4
+      "unit": "g",
+      "quantity_in_stock": 1500,
+      "reorder_level": 2000
     },
     {
       "item_name": "Beef Steak Cuts",
+      "unit": "kg",
       "quantity_in_stock": 8,
       "reorder_level": 3
     },
     {
       "item_name": "Fortified Maize Meal",
+      "unit": "kg",
       "quantity_in_stock": 6,
       "reorder_level": 2
     },
     {
       "item_name": "Pilau Masala Mix",
-      "quantity_in_stock": 5,
-      "reorder_level": 2
+      "unit": "g",
+      "quantity_in_stock": 500,
+      "reorder_level": 200
     },
     {
       "item_name": "Fresh Milk",
-      "quantity_in_stock": 10,
-      "reorder_level": 4
+      "unit": "ml",
+      "quantity_in_stock": 5000,
+      "reorder_level": 2000
     },
     {
       "item_name": "Ripe Passion & Mango Pulp",
+      "unit": "litres",
       "quantity_in_stock": 2,
       "reorder_level": 3
     }

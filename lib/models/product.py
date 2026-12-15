@@ -37,10 +37,7 @@ class Product:
 
     @measurement.setter
     def measurement(self, value):
-        valid_measurement = validate_greaterthan_zero(value, "Measurement")
-        self._measurement = (
-            int(valid_measurement) if float(valid_measurement).is_integer() else round(float(valid_measurement), 4)
-        )
+        self._measurement = validate_greaterthan_zero(value, "Measurement")
 
     @property
     def unit(self):
@@ -68,8 +65,7 @@ class Product:
 
     @unit_price.setter
     def unit_price(self, value):
-        valid_price = validate_greaterthan_zero(value, "Unit price")
-        self._unit_price = round(float(valid_price), 2)
+        self._unit_price = round(float(validate_greaterthan_zero(value, "Unit Price")), 2)
 
     def __str__(self):
         return (

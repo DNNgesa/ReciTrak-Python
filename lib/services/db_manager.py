@@ -1,5 +1,4 @@
 import json
-from pathlib import Path
 
 from lib.models.restaurant import Restaurant
 from lib.models.product import Product
@@ -7,10 +6,8 @@ from lib.models.recipe import Recipe
 from lib.models.menu_item import MenuItem
 from lib.models.restaurant_inventory import RestaurantInventory
 
-DB_PATH = Path(__file__).resolve().parents[2] / "db.json"
 
 def save_db(data):
-    """Serializes restaurant domain objects to db.json."""
     serialized = {
         "restaurants": [
             {
@@ -48,12 +45,13 @@ def save_db(data):
                 "dish_name": m.dish_name,
                 "price": m.price,
                 "serving_portions": m.serving_portions,
-                }
-                for m in data["menu_items"]
+            }
+            for m in data["menu_items"]
         ],
         "restaurant_inventory": [
             {
                 "item_name": inv.item_name,
+                "unit": inv.unit,
                 "quantity_in_stock": inv.quantity_in_stock,
                 "reorder_level": inv.reorder_level,
             }
@@ -61,8 +59,9 @@ def save_db(data):
         ],
     }
 
-    with DB_PATH.open("w", encoding="utf-8") as file:
+    with open("db.json", "w", encoding="utf-8") as file:
         json.dump(serialized, file, indent=2)
+
 
 def load_db():
     empty_store = {
@@ -73,12 +72,12 @@ def load_db():
         "restaurant_inventory": [],
     }
 
-    if not DB_PATH.exists():
+    try:
+        with open("db.json", "r", encoding="utf-8") as file:
+            raw = json.load(file)
+    except FileNotFoundError:
         save_db(empty_store)
         return empty_store
-
-    with DB_PATH.open("r", encoding="utf-8") as file:
-        raw = json.load(file)
 
     return {
         "restaurants": [
@@ -98,7 +97,7 @@ def load_db():
                 measurement=p["measurement"],
                 unit=p["unit"],
                 category=p["category"],
-                unit_price=p.get("unit_price", 0.0),
+                unit_price=p["unit_price"],
                 product_id=p["product_id"],
             )
             for p in raw.get("products", [])
@@ -124,6 +123,7 @@ def load_db():
         "restaurant_inventory": [
             RestaurantInventory(
                 item_name=inv["item_name"],
+                unit=inv["unit"],
                 quantity_in_stock=inv["quantity_in_stock"],
                 reorder_level=inv["reorder_level"],
             )

@@ -1,11 +1,8 @@
-import re
-from datetime import datetime
-
+from lib.utils.validators import validate_kra_pin
 
 class Organization:
 
-    def __init__(self, kra_pin, business_name, po_box, org_id=None):
-        self.org_id = org_id or datetime.now().strftime("%Y%m%d%H%M%S%f")
+    def __init__(self, kra_pin, business_name, po_box):
         self.kra_pin = kra_pin
         self.business_name = business_name
         self.po_box = po_box
@@ -16,9 +13,7 @@ class Organization:
 
     @kra_pin.setter
     def kra_pin(self, value):
-        if value is None or not re.match(r"^[PA]\d{9}[A-Z]$", str(value).strip().upper()):
-            raise ValueError("Invalid KRA PIN format (e.g., P051234567X).")
-        self._kra_pin = str(value).strip().upper()
+        self._kra_pin = validate_kra_pin(value)
 
     @property
     def business_name(self):
@@ -41,4 +36,4 @@ class Organization:
         self._po_box = str(value).strip()
 
     def __str__(self):
-        return f"[{self.org_id}] {self.business_name} | KRA PIN: {self.kra_pin} | P.O. Box: {self.po_box}"
+        return f"[{self.kra_pin}] {self.business_name} | P.O. Box: {self.po_box}"

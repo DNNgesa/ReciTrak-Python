@@ -1,576 +1,194 @@
 {
   "restaurants": [
     {
-      "org_id": "20261214142501000001",
       "kra_pin": "P051234567X",
-      "business_name": "Highridge Kitchen",
+      "business_name": "Faraja Takeaway",
       "po_box": "12345-00100",
-      "cuisine_types": [
-        "Kenyan",
-        "Swahili",
-        "Seafood"
-      ],
       "branches": [
-        "Branch 1",
-        "Branch 2",
-        "Branch 3"
-      ]
-    },
-    {
-      "org_id": "20261214142501000002",
-      "kra_pin": "P052345678B",
-      "business_name": "Westlands Grill & Lounge",
-      "po_box": "44210-00100",
-      "cuisine_types": [
-        "Nyama Choma",
-        "Continental"
-      ],
-      "branches": [
-        "Branch 1",
-        "Branch 2",
-        "Branch 3"
-      ]
-    },
-    {
-      "org_id": "20261214142501000003",
-      "kra_pin": "P053456789C",
-      "business_name": "Kilimani Coastal Flavours",
-      "po_box": "7819-00200",
-      "cuisine_types": [
-        "Swahili Coastal",
-        "Seafood"
-      ],
-      "branches": [
-        "Branch 1",
-        "Branch 2"
-      ]
-    },
-    {
-      "org_id": "20261214142501000004",
-      "kra_pin": "P054567890D",
-      "business_name": "Karen Garden Bistro",
-      "po_box": "24891-00502",
-      "cuisine_types": [
-        "Italian",
-        "Mediterranean",
-        "Cafe"
-      ],
-      "branches": [
-        "Branch 1",
-        "Branch 2"
-      ]
-    },
-    {
-      "org_id": "20261214142501000005",
-      "kra_pin": "P055678901E",
-      "business_name": "Lavington Spice House",
-      "po_box": "19034-00100",
-      "cuisine_types": [
-        "Indian",
-        "Vegetarian"
-      ],
-      "branches": [
-        "Branch 1",
-        "Branch 2",
-        "Branch 3"
-      ]
-    }
-  ],
-  "suppliers": [
-    {
-      "org_id": "20261214142502000001",
-      "kra_pin": "P059876543Z",
-      "business_name": "Limuru Fresh & Grains Ltd",
-      "po_box": "456-00217",
-      "supply_categories": [
-        "Grains",
-        "Poultry",
-        "Dairy"
-      ],
-      "lead_time_hours": 12,
-      "depot": [
-        "Depot 1",
-        "Depot 2",
-        "Depot 3"
-      ]
-    },
-    {
-      "org_id": "20261214142502000002",
-      "kra_pin": "P058765432Y",
-      "business_name": "Naivasha Highland Produce",
-      "po_box": "1120-20117",
-      "supply_categories": [
-        "Vegetables",
-        "Fruits",
-        "Herbs"
-      ],
-      "lead_time_hours": 18,
-      "depot": [
-        "Depot 1",
-        "Depot 2"
-      ]
-    },
-    {
-      "org_id": "20261214142502000003",
-      "kra_pin": "P057654321W",
-      "business_name": "Athi River Prime Meats",
-      "po_box": "309-00204",
-      "supply_categories": [
-        "Beef",
-        "Lamb",
-        "Poultry"
-      ],
-      "lead_time_hours": 8,
-      "depot": [
-        "Depot 1",
-        "Depot 2"
-      ]
-    },
-    {
-      "org_id": "20261214142502000004",
-      "kra_pin": "P056543210V",
-      "business_name": "Mombasa Marine & Spices",
-      "po_box": "88412-80100",
-      "supply_categories": [
-        "Seafood",
-        "Spices",
-        "Cooking Oils"
-      ],
-      "lead_time_hours": 36,
-      "depot": [
-        "Depot 1",
-        "Depot 2",
-        "Depot 3"
-      ]
-    },
-    {
-      "org_id": "20261214142502000005",
-      "kra_pin": "P055432109U",
-      "business_name": "Kiambu Dairy & Bakery Supplies",
-      "po_box": "672-00900",
-      "supply_categories": [
-        "Dairy",
-        "Flour & Baking",
-        "Beverages"
-      ],
-      "lead_time_hours": 6,
-      "depot": [
-        "Depot 1",
-        "Depot 2"
-      ]
-    }
-  ],
-  "menu_items": [
-    {
-      "item_id": "20261214150401000001",
-      "name": "Chicken Pilau"
-    },
-    {
-      "item_id": "20261214150401000002",
-      "name": "Beef Wet Fry & Ugali"
-    },
-    {
-      "item_id": "20261214150401000003",
-      "name": "Grilled Tilapia & Kachumbari"
-    },
-    {
-      "item_id": "20261214150401000004",
-      "name": "Swahili Coconut Fish Curry"
-    },
-    {
-      "item_id": "20261214150401000005",
-      "name": "Nyama Choma Platter"
-    },
-    {
-      "item_id": "20261214150401000006",
-      "name": "Chicken Tikka Masala & Naan"
-    },
-    {
-      "item_id": "20261214150401000007",
-      "name": "Margherita Wood-Fired Pizza"
-    },
-    {
-      "item_id": "20261214150401000008",
-      "name": "Fresh Passion & Mango Juice"
-    }
-  ],
-  "restaurant_menu_items": [
-    {
-      "menu_item_id": "20261214150402000001",
-      "restaurant_id": "20261214142501000001",
-      "item_id": "20261214150401000001",
-      "branch": "Branch 1",
-      "price": 475.0,
-      "categories": [
-        "Lunch",
-        "Main"
-      ]
-    },
-    {
-      "menu_item_id": "20261214150402000002",
-      "restaurant_id": "20261214142501000001",
-      "item_id": "20261214150401000001",
-      "branch": "Branch 2",
-      "price": 500.0,
-      "categories": [
-        "Lunch",
-        "Chef Special"
-      ]
-    },
-    {
-      "menu_item_id": "20261214150402000003",
-      "restaurant_id": "20261214142501000001",
-      "item_id": "20261214150401000002",
-      "branch": "Branch 1",
-      "price": 550.0,
-      "categories": [
-        "Main",
-        "Dinner"
-      ]
-    },
-    {
-      "menu_item_id": "20261214150402000004",
-      "restaurant_id": "20261214142501000001",
-      "item_id": "20261214150401000008",
-      "branch": "Branch 1",
-      "price": 180.0,
-      "categories": [
-        "Beverage",
-        "Fresh Juice"
-      ]
-    },
-    {
-      "menu_item_id": "20261214150402000005",
-      "restaurant_id": "20261214142501000002",
-      "item_id": "20261214150401000005",
-      "branch": "Branch 1",
-      "price": 1400.0,
-      "categories": [
-        "Grill",
-        "Sharing Platter"
-      ]
-    },
-    {
-      "menu_item_id": "20261214150402000006",
-      "restaurant_id": "20261214142501000002",
-      "item_id": "20261214150401000002",
-      "branch": "Branch 2",
-      "price": 680.0,
-      "categories": [
-        "Main",
-        "Lunch"
-      ]
-    },
-    {
-      "menu_item_id": "20261214150402000007",
-      "restaurant_id": "20261214142501000002",
-      "item_id": "20261214150401000003",
-      "branch": "Branch 3",
-      "price": 950.0,
-      "categories": [
-        "Seafood",
-        "Main"
-      ]
-    },
-    {
-      "menu_item_id": "20261214150402000008",
-      "restaurant_id": "20261214142501000003",
-      "item_id": "20261214150401000001",
-      "branch": "Branch 1",
-      "price": 520.0,
-      "categories": [
-        "Coastal Signature",
-        "Main"
-      ]
-    },
-    {
-      "menu_item_id": "20261214150402000009",
-      "restaurant_id": "20261214142501000003",
-      "item_id": "20261214150401000004",
-      "branch": "Branch 1",
-      "price": 850.0,
-      "categories": [
-        "Seafood",
-        "Dinner"
-      ]
-    },
-    {
-      "menu_item_id": "20261214150402000010",
-      "restaurant_id": "20261214142501000003",
-      "item_id": "20261214150401000003",
-      "branch": "Branch 2",
-      "price": 880.0,
-      "categories": [
-        "Seafood",
-        "Lunch"
-      ]
-    },
-    {
-      "menu_item_id": "20261214150402000011",
-      "restaurant_id": "20261214142501000004",
-      "item_id": "20261214150401000007",
-      "branch": "Branch 1",
-      "price": 1150.0,
-      "categories": [
-        "Italian",
-        "Vegetarian",
-        "Main"
-      ]
-    },
-    {
-      "menu_item_id": "20261214150402000012",
-      "restaurant_id": "20261214142501000004",
-      "item_id": "20261214150401000008",
-      "branch": "Branch 2",
-      "price": 280.0,
-      "categories": [
-        "Beverage",
-        "Cafe"
-      ]
-    },
-    {
-      "menu_item_id": "20261214150402000013",
-      "restaurant_id": "20261214142501000005",
-      "item_id": "20261214150401000006",
-      "branch": "Branch 1",
-      "price": 890.0,
-      "categories": [
-        "Indian",
-        "Chef Special"
-      ]
-    },
-    {
-      "menu_item_id": "20261214150402000014",
-      "restaurant_id": "20261214142501000005",
-      "item_id": "20261214150401000001",
-      "branch": "Branch 2",
-      "price": 600.0,
-      "categories": [
-        "Spiced Rice",
-        "Dinner"
-      ]
-    },
-    {
-      "menu_item_id": "20261214150402000015",
-      "restaurant_id": "20261214142501000005",
-      "item_id": "20261214150401000008",
-      "branch": "Branch 3",
-      "price": 220.0,
-      "categories": [
-        "Beverage"
-      ]
-    },
-    {
-      "menu_item_id": "20261214175217211585",
-      "restaurant_id": "20261214142501000001",
-      "item_id": "20261214150401000001",
-      "branch": "Branch 3",
-      "price": 525.0,
-      "categories": [
-        "Lunch",
-        "Special"
+        "Branch 1 (Highridge)",
+        "Branch 2 (Westlands)"
       ]
     }
   ],
   "products": [
     {
-      "product_id": "20261214170301000001",
+      "product_id": "20261215130001000001",
       "brand_name": "Mwea Classic",
       "item_name": "Pishori Rice",
       "measurement": 1,
       "unit": "kg",
-      "category": "Grains"
+      "category": "Grains",
+      "unit_price": 180.0
     },
     {
-      "product_id": "20261214170301000002",
+      "product_id": "20261215130001000002",
       "brand_name": "Kenchic",
       "item_name": "Chicken Breast",
       "measurement": 500,
       "unit": "g",
-      "category": "Poultry"
+      "category": "Poultry",
+      "unit_price": 305.0
     },
     {
-      "product_id": "20261214170301000003",
+      "product_id": "20261215130001000003",
       "brand_name": "Farmer's Choice",
       "item_name": "Beef Steak Cuts",
       "measurement": 1,
       "unit": "kg",
-      "category": "Beef"
+      "category": "Beef",
+      "unit_price": 620.0
     },
     {
-      "product_id": "20261214170301000004",
+      "product_id": "20261215130001000004",
       "brand_name": "Jogoo",
       "item_name": "Fortified Maize Meal",
       "measurement": 2,
       "unit": "kg",
-      "category": "Flour & Baking"
+      "category": "Flour & Baking",
+      "unit_price": 165.0
     },
     {
-      "product_id": "20261214170301000005",
-      "brand_name": "Lake Victoria Catch",
-      "item_name": "Whole Tilapia Fillet",
-      "measurement": 500,
-      "unit": "g",
-      "category": "Seafood"
-    },
-    {
-      "product_id": "20261214170301000006",
+      "product_id": "20261215130001000005",
       "brand_name": "Pwani Spices",
       "item_name": "Pilau Masala Mix",
       "measurement": 100,
       "unit": "g",
-      "category": "Spices"
+      "category": "Spices",
+      "unit_price": 120.0
     },
     {
-      "product_id": "20261214170301000007",
+      "product_id": "20261215130001000006",
       "brand_name": "Brookside",
       "item_name": "Fresh Milk",
       "measurement": 500,
       "unit": "ml",
-      "category": "Dairy"
+      "category": "Dairy",
+      "unit_price": 65.0
     },
     {
-      "product_id": "20261214170301000008",
+      "product_id": "20261215130001000007",
       "brand_name": "Naivasha Farm Fresh",
       "item_name": "Ripe Passion & Mango Pulp",
       "measurement": 1,
       "unit": "litres",
-      "category": "Fruits"
+      "category": "Fruits",
+      "unit_price": 240.0
     }
   ],
-  "supplier_products": [
+  "recipes": [
     {
-      "supplier_id": "20261214142502000001",
-      "product_id": "20261214170301000001",
-      "depot": "Depot 1",
-      "price": 185.0,
-      "quantity_in_stock": 120
+      "recipe_id": "20261215130002000001",
+      "dish_name": "Chicken Pilau",
+      "batch_yield": 4,
+      "ingredients": {
+        "Pishori Rice": {
+          "quantity": 1,
+          "unit": "kg"
+        },
+        "Chicken Breast": {
+          "quantity": 1000,
+          "unit": "g"
+        },
+        "Pilau Masala Mix": {
+          "quantity": 50,
+          "unit": "g"
+        }
+      }
     },
     {
-      "supplier_id": "20261214142502000001",
-      "product_id": "20261214170301000001",
-      "depot": "Depot 2",
-      "price": 180.0,
-      "quantity_in_stock": 95
+      "recipe_id": "20261215130002000002",
+      "dish_name": "Beef Wet Fry & Ugali",
+      "batch_yield": 2,
+      "ingredients": {
+        "Beef Steak Cuts": {
+          "quantity": 1,
+          "unit": "kg"
+        },
+        "Fortified Maize Meal": {
+          "quantity": 1,
+          "unit": "kg"
+        }
+      }
     },
     {
-      "supplier_id": "20261214142502000001",
-      "product_id": "20261214170301000002",
-      "depot": "Depot 1",
-      "price": 320.0,
-      "quantity_in_stock": 60
+      "recipe_id": "20261215130002000003",
+      "dish_name": "Fresh Passion & Mango Juice",
+      "batch_yield": 1,
+      "ingredients": {
+        "Ripe Passion & Mango Pulp": {
+          "quantity": 0.25,
+          "unit": "litres"
+        }
+      }
     },
     {
-      "supplier_id": "20261214142502000003",
-      "product_id": "20261214170301000002",
-      "depot": "Depot 1",
-      "price": 305.0,
-      "quantity_in_stock": 80
-    },
+      "recipe_id": "20261215135404174006",
+      "dish_name": "Chicken Pilau",
+      "batch_yield": 3,
+      "ingredients": {}
+    }
+  ],
+  "menu_items": [
     {
-      "supplier_id": "20261214142502000003",
-      "product_id": "20261214170301000003",
-      "depot": "Depot 1",
-      "price": 620.0,
-      "quantity_in_stock": 50
-    },
-    {
-      "supplier_id": "20261214142502000005",
-      "product_id": "20261214170301000004",
-      "depot": "Depot 1",
-      "price": 165.0,
-      "quantity_in_stock": 100
-    },
-    {
-      "supplier_id": "20261214142502000004",
-      "product_id": "20261214170301000005",
-      "depot": "Depot 1",
+      "recipe_id": "20261215130002000001",
+      "dish_name": "Chicken Pilau",
       "price": 450.0,
-      "quantity_in_stock": 40
+      "serving_portions": 1
     },
     {
-      "supplier_id": "20261214142502000004",
-      "product_id": "20261214170301000006",
-      "depot": "Depot 2",
-      "price": 120.0,
-      "quantity_in_stock": 75
+      "recipe_id": "20261215130002000001",
+      "dish_name": "Chicken Pilau",
+      "price": 850.0,
+      "serving_portions": 2
     },
     {
-      "supplier_id": "20261214142502000005",
-      "product_id": "20261214170301000007",
-      "depot": "Depot 1",
-      "price": 65.0,
-      "quantity_in_stock": 200
+      "recipe_id": "20261215130002000002",
+      "dish_name": "Beef Wet Fry & Ugali",
+      "price": 550.0,
+      "serving_portions": 1
     },
     {
-      "supplier_id": "20261214142502000001",
-      "product_id": "20261214170301000007",
-      "depot": "Depot 3",
-      "price": 68.0,
-      "quantity_in_stock": 150
-    },
-    {
-      "supplier_id": "20261214142502000002",
-      "product_id": "20261214170301000008",
-      "depot": "Depot 1",
-      "price": 240.0,
-      "quantity_in_stock": 45
+      "recipe_id": "20261215130002000003",
+      "dish_name": "Fresh Passion & Mango Juice",
+      "price": 200.0,
+      "serving_portions": 1
     }
   ],
   "restaurant_inventory": [
     {
-      "restaurant_id": "20261214142501000001",
-      "product_id": "20261214170301000001",
-      "branch": "Branch 1",
-      "quantity_in_stock": 11.5,
+      "item_name": "Basmati Rice",
+      "quantity_in_stock": 12,
       "reorder_level": 4
     },
     {
-      "restaurant_id": "20261214142501000001",
-      "product_id": "20261214170301000002",
-      "branch": "Branch 1",
-      "quantity_in_stock": 2,
+      "item_name": "Chicken Breast",
+      "quantity_in_stock": 3,
       "reorder_level": 4
     },
     {
-      "restaurant_id": "20261214142501000001",
-      "product_id": "20261214170301000006",
-      "branch": "Branch 1",
-      "quantity_in_stock": 4.75,
+      "item_name": "Beef Steak Cuts",
+      "quantity_in_stock": 8,
+      "reorder_level": 3
+    },
+    {
+      "item_name": "Fortified Maize Meal",
+      "quantity_in_stock": 6,
       "reorder_level": 2
     },
     {
-      "restaurant_id": "20261214142501000001",
-      "product_id": "20261214170301000008",
-      "branch": "Branch 1",
+      "item_name": "Pilau Masala Mix",
+      "quantity_in_stock": 5,
+      "reorder_level": 2
+    },
+    {
+      "item_name": "Fresh Milk",
+      "quantity_in_stock": 10,
+      "reorder_level": 4
+    },
+    {
+      "item_name": "Ripe Passion & Mango Pulp",
       "quantity_in_stock": 2,
       "reorder_level": 3
-    }
-  ],
-  "recipe_items": [
-    {
-      "menu_item_id": "20261214150402000001",
-      "product_id": "20261214170301000001",
-      "quantity_required": 1,
-      "portion_yield": 4
-    },
-    {
-      "menu_item_id": "20261214150402000001",
-      "product_id": "20261214170301000002",
-      "quantity_required": 2,
-      "portion_yield": 4
-    },
-    {
-      "menu_item_id": "20261214150402000001",
-      "product_id": "20261214170301000006",
-      "quantity_required": 0.5,
-      "portion_yield": 4
-    },
-    {
-      "menu_item_id": "20261214150402000004",
-      "product_id": "20261214170301000008",
-      "quantity_required": 0.25,
-      "portion_yield": 1
     }
   ]
 }

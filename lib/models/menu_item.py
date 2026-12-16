@@ -43,6 +43,15 @@ class MenuItem:
     def serving_portions(self, value):
         self._serving_portions = validate_greaterthan_zero(value, "Serving portions")
 
+    @classmethod
+    def from_dict(cls, data):
+        return cls(
+            recipe_id=data["recipe_id"],
+            dish_name=data["dish_name"],
+            price=data["price"],
+            serving_portions=data.get("serving_portions", 1),
+        )
+
     def __str__(self):
         return (
             f"{self.dish_name} (Recipe ID: {self.recipe_id}) "

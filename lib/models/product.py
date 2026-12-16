@@ -65,7 +65,19 @@ class Product:
 
     @unit_price.setter
     def unit_price(self, value):
-        self._unit_price = round(float(validate_greaterthan_zero(value, "Unit Price")), 2)
+        self._unit_price = round(float(validate_greaterthan_zero(value, "Unit price")), 2)
+
+    @classmethod
+    def from_dict(cls, data):
+        return cls(
+            brand_name=data["brand_name"],
+            item_name=data["item_name"],
+            measurement=data["measurement"],
+            unit=data["unit"],
+            category=data["category"],
+            unit_price=data["unit_price"],
+            product_id=data["product_id"],
+        )
 
     def __str__(self):
         return (

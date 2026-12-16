@@ -1,7 +1,6 @@
 from datetime import datetime
 from lib.utils.validators import validate_greaterthan_zero
 
-
 class Recipe:
     def __init__(self, dish_name, batch_yield=1, ingredients=None, recipe_id=None):
         self.recipe_id = recipe_id or datetime.now().strftime("%Y%m%d%H%M%S%f")
@@ -36,7 +35,7 @@ class Recipe:
         if unit is None or not str(unit).strip():
             raise ValueError("Unit of measurement cannot be empty.")
 
-        valid_qty = validate_greaterthan_zero(quantity_required, "Quantity Required")
+        valid_qty = validate_greaterthan_zero(quantity_required, "Quantity required")
         self.ingredients[str(item_name).strip()] = {
             "quantity": int(valid_qty) if float(valid_qty).is_integer() else round(float(valid_qty), 4),
             "unit": str(unit).strip(),
@@ -53,6 +52,15 @@ class Recipe:
             total_cost += details["quantity"] * unit_prices[item_name]
 
         return round(total_cost, 2)
+
+    @classmethod
+    def from_dict(cls, data):
+        return cls(
+            dish_name=data["dish_name"],
+            batch_yield=data.get("batch_yield", 1),
+            ingredients=data.get("ingredients", {}),
+            recipe_id=data["recipe_id"],
+        )
 
     def __str__(self):
         formatted_ingredients = ", ".join(

@@ -1,85 +1,66 @@
-# ReciTrak Python CLI
+# ReciTrak Python
 
-A Command-Line Interface (CLI) application for managing **Restaurants**, **Suppliers**, and **Menu Items**.
+A Command-Line Interface (CLI) application for managing **Restaurant Operations**, **Recipes & Menu Pricing**, **Inventory Tracking**, and **Suppliers**.
 
 ---
 
 ## Development Progress & Architecture
 
-### 1. Project Setup
+### 1. Project Setup & Package Structure (`lib/`)
 - **Environment:** Initialized `ReciTrak-Python` with `pipenv` and configured `.gitignore` to exclude virtual environments (`.venv/`), Python bytecode (`__pycache__/`), and local editor settings.
+- **Modular `lib/` Package Architecture:** Organized the codebase into a clean **Separation of Concerns** layout separating domain models, validation helpers, business logic/persistence services, and interactive terminal menus:
+  - `lib/utils/` — Centralized validation rules (`validators.py`).
+  - `lib/models/` — Encapsulated classes (`organization.py`, `restaurant.py`, `supplier.py`, `product.py`, `recipe.py`, `menu_item.py`, `restaurant_inventory.py`).
+  - `lib/services/` — Business logic and JSON storage (`db_manager.py`, `production_manager.py`).
+  - `lib/cli/` — Interactive terminal menus (`recitrak.py`, `restaurant_cli.py`).
 
-### 2. Establish Parent Class `Organization` Class (`organization.py`)
-- **Parent Class (`Organization`):** Created the foundational business entity class shared by both `Restaurant` and `Supplier`.
-- **Automatic Timestamp IDs:** Generates a unique chronological `org_id` using `datetime.now().strftime("%Y%m%d%H%M%S%f")` when creating new records.
+### 2. Centralized Validators (`lib/utils/validators.py`)
+- **Shared Validation Helpers:** Extracted reusable input validation rules out of individual models so business rules remain consistent across the codebase:
+  - `validate_kra_pin(pin)`: Enforces Kenya's official 11-character KRA PIN format (`^[AP]\d{9}[A-Z]$`, e.g., `P051234567X`).
+  - `validate_po_box(po_box)`: Enforces valid Kenyan postal box formatting (`^(?:P\.O\.\s*Box\s*)?\d{1,6}-\d{5}$`, e.g., `12345-00100` or `P.O. Box 12345-00100`).
+  - `validate_greaterthan_zero(value, field_name)`: Rejects booleans, non-numeric values, zero, and negative numbers across batch yields, ingredient quantities, package measurements, unit prices, serving portions, and order quantities.
+
+### 3. Establish Parent Class `Organization` (`lib/models/organization.py`)
+- **Parent Class (`Organization`):** Defines the foundational business entity shared by both `Restaurant` and `Supplier`, enforcing `kra_pin` as the sole unique primary identifier.
 - **Encapsulation (`@property`):** Protects and validates core business attributes via getters and setters:
-  - `kra_pin`: Validates standard Kenyan KRA PIN format (`^[PA]\d{9}[A-Z]$`, e.g., `P051234567X`) and normalizes input to uppercase.
+  - `kra_pin`: Validated via `validate_kra_pin`.
   - `business_name`: Ensures a non-empty, trimmed string.
-  - `po_box`: Ensures a non-empty, trimmed postal address string.
+  - `po_box`: Validated via `validate_po_box`.
 
-### 3. `Restaurant` Child Class (`restaurant.py`)
-- **Inheritance (`Restaurant(Organization)`):** Inherits `org_id`, `kra_pin`, `business_name`, and `po_box` validation from `Organization` using `super().__init__()`.
-- **Multiple Cuisine Types (`cuisine_types`):** Encapsulates a validated list of non-empty cuisine types and provides `add_cuisine()` to add more cuisines without duplicates.
-- **Automatic Numbered Branches:** Initializes every new restaurant with `["Branch 1"]` and provides `add_branch()` to automatically generate sequential branches (`Branch 2`, `Branch 3`, etc.).
+### 4. `Restaurant` Child Class (`lib/models/restaurant.py`)
+- **Inheritance (`Restaurant(Organization)`):** Inherits `kra_pin`, `business_name`, and `po_box` validation from `Organization` using `super().__init__()`.
+- **Single-Restaurant Multi-Branch Focus:** Models a single restaurant company operating across multiple geographically located branches (e.g., `Branch 1 (Highridge)`, `Branch 2 (Westlands)`).
+- **Sequential Located Branches (`add_branch(location)`):** Initializes the restaurant with its primary located branch (`Branch 1 (<location>)`) and provides `add_branch(location)` to append sequentially numbered branches with their locations.
 
-### 4. `Supplier` Child Class (`supplier.py`)
-- **Inheritance (`Supplier(Organization)`):** Inherits `org_id`, `kra_pin`, `business_name`, and `po_box` validation from `Organization` via `super().__init__()`.
-- **Multiple Supply Categories (`supply_categories`):** Mirrors `Restaurant.cuisine_types` by encapsulating a validated, duplicate-free list of supply categories and providing `add_category()`.
+### 5. `Supplier` Child Class (`lib/models/supplier.py`)
+- **Inheritance (`Supplier(Organization)`):** Inherits `kra_pin`, `business_name`, and `po_box` validation from `Organization` via `super().__init__()`.
 - **Encapsulation (`lead_time_hours`):** Validates via `@property` and `@lead_time_hours.setter` that delivery lead time is a non-negative integer in hours (defaulting to `24` hours).
-- **Automatic Numbered Depots (`depot`):** Initializes every new supplier with `["Depot 1"]` and provides `add_depot()` to automatically generate sequential depots (`Depot 2`, `Depot 3`, etc.).
+- **Sequential Located Depots (`add_depot(location)`):** Initializes every new supplier with `Depot 1 (<location>)` and provides `add_depot(location)` to generate sequentially numbered depots with locations (`Depot 2 (<location>)`, etc.).
 
-### 5. `MenuItem` & `RestaurantMenuItem` Many-to-Many Architecture (`menu_item.py`, `restaurant_menu_item.py`)
+### 6. Ingredient Catalog (`lib/models/product.py`)
+- **Standardized Product Definitions (`Product`):** Defines each ingredient/product once (`product_id`, `brand_name`, `item_name`, `measurement`, `unit`, `category`, `unit_price`), assigning a chronological timestamp `product_id` while keeping `item_name` human-readable across recipes and inventory.
+- **Encapsulation (`@property`):** Validates non-empty strings for `brand_name`, `item_name`, `unit`, and `category`, and uses `validate_greaterthan_zero` to enforce positive numeric values for package `measurement` and `KES` `unit_price` (rounded to 2 decimal places).
 
-Designing how menu items behave across multiple restaurants and branches: **the same dish (e.g., *Chicken Pilau*) can be offered by multiple restaurants and branches, yet each restaurant needs full control over its own pricing and menu categorization without duplicating core dish data.**
+### 7. Recipe Formulation & Cost Calculation (`lib/models/recipe.py`)
+- **Kitchen Formulation (`Recipe`):** Separates back-of-house recipe preparation from front-of-house menu pricing (`recipe_id`, `dish_name`, `batch_yield`, `ingredients`).
+- **Batch Yield & Measured Ingredients (`add_ingredient(item_name, quantity_required, unit)`):**
+  - Validates `batch_yield` via `validate_greaterthan_zero` (defaulting to `1` portion per batch).
+  - Maps each ingredient's `Product.item_name` to a structured dictionary (`{"quantity": ..., "unit": ...}`), supporting both single-serving and multi-portion batch recipes.
+- **Total Recipe Costing (`calculate_cost(unit_prices)`):** Computes the total ingredient production cost for the entire recipe batch by multiplying each ingredient's required quantity by its `Product.unit_price`.
 
-#### Architectural Breakdown
-- **Shared Dish Catalog (`MenuItem` in `menu_item.py`):**
-  - Stores only the core, reusable dish identity (`item_id` and `name`), ensuring a dish is created once and referenced cleanly across the system.
-  - Encapsulates `name` via `@property` validation to prevent blank entries and automatically assigns a unique timestamp `item_id` when newly created while preserving saved IDs when reloaded.
-- **Many-to-Many Relationship(`RestaurantMenuItem` in `restaurant_menu_item.py`):**
-  - Connects a specific `Restaurant` (`restaurant_id`) and `branch` (defaulting to `"Branch 1"`) to a shared `MenuItem` (`item_id`), establishing a true **Many-to-Many relationship** between `Restaurant` and `MenuItem`.
-  - **Unique Listing Identifier (`menu_item_id`):** Assigns each menu listing its own chronological timestamp ID (`menu_item_id`), making individual menu entries easy to look up, update, or remove without ambiguity.
-  - **Restaurant-Specific Pricing (`@price.setter`):** Validates that each restaurant's price is a non-negative numeric value rounded to two decimal places (`KES`), allowing different restaurants or branches to price the same dish independently.
-  - **Flexible Multi-Category Tagging (`@categories.setter` & `add_category()`):** Accepts a single category or a collection of categories, strips whitespace, removes duplicates, and allows restaurants to append additional categories (e.g., *Lunch*, *Chef Special*, *Gluten-Free*) dynamically.
+### 8. Menu Offerings & Serving Portions (`lib/models/menu_item.py`)
+- **Menu Pricing (`MenuItem`):** Links a `Recipe` (`recipe_id` and `dish_name`) to a `KES` selling `price` and `serving_portions` (validated via `validate_greaterthan_zero`, defaulting to `1` portion from the recipe's `batch_yield`).
+- **Flexible Portion Offerings:** Allows the same `Recipe` to be published as multiple menu items—such as a single plate (`serving_portions=1`) or a sharing platter (`serving_portions=2`)—with independent `KES` pricing.
 
-### 6. Shared `Product` & `SupplierProduct` Many-to-Many Architecture (`product.py`, `supplier_product.py`)
+### 9. Restaurant Inventory & Low-Stock Alerts (`lib/models/restaurant_inventory.py`)
+- **Stock & Threshold Tracking (`RestaurantInventory`):** Tracks `quantity_in_stock` and `reorder_level` per ingredient (`item_name`), encapsulating both attributes against negative or non-numeric values.
+- **Operational Inventory Methods:** Provides `restock(amount)` for adding received stock, `consume(amount)` (blocking deductions that exceed available stock) for kitchen production, and `is_low_stock()` to flag items at or below `reorder_level`.
 
-Procurement across multiple suppliers and depots: **the same standardized product (e.g., *Brookside Fresh Milk — 500 ml*) can be stocked by multiple suppliers and depots, yet each supplier sets their own price and tracks its own stock quantity without duplicating core product specifications.**
+### 10. Kitchen Production & Stock Deduction (`lib/services/production_manager.py`)
+- **Proportional Order Execution (`prepare_order(menu_item, recipes, inventory_items, order_quantity=1)`):**
+  - Computes total portions required (`menu_item.serving_portions * order_quantity`) and scales each recipe ingredient proportionally (`(quantity / batch_yield) * total_portions`).
+  - Runs a pre-deduction verification pass across all required ingredients so partial deductions never occur if any ingredient lacks sufficient stock.
 
-#### Architectural Breakdown
-- **Shared Wholesale Catalog (`Product` in `product.py`):**
-  - Defines each standardized product once (`product_id`, `brand_name`, `item_name`, `measurement`, `unit`, `category`), ensuring consistent product specs across the entire system.
-  - Encapsulates all attributes via `@property` validation—blocking blank brand names, item names, units (e.g., *ml*, *kg*, *g*, *pcs*), or categories, while enforcing positive numeric quantities for `measurement` (e.g., `500`) and assigning a unique timestamp `product_id`.
-- **Supplier Price, Depot & Inventory Listing (`SupplierProduct` in `supplier_product.py`):**
-  - Connects a specific `Supplier` (`supplier_id`) and `depot` (defaulting to `"Depot 1"`) to a shared `Product` (`product_id`), establishing a true **Many-to-Many relationship** between `Supplier` and `Product`.
-  - **Composite Natural Key (`supplier_id`, `depot`, `product_id`):** Uniquely identifies each product stocked at a specific supplier depot without redundant surrogate IDs.
-  - **Supplier-Specific Pricing & Inventory (`@price.setter` & `@quantity_in_stock.setter`):** Validates `KES` pricing (rounded to two decimal places) and stock quantities per depot, enabling real-time depot inventory lookups and cross-supplier price comparisons.
-
-### 7. Branch-Level `RestaurantInventory` Management (`restaurant_inventory.py`)
-
-Managing kitchen operations across multiple restaurant branches requires tracking ingredient stock separately at each branch while referencing the shared `Product` catalog.
-
-#### Architectural Breakdown
-- **Branch Stock & Reorder Thresholds (`RestaurantInventory` in `restaurant_inventory.py`):**
-  - Links a specific `Restaurant` (`restaurant_id`) and `branch` (defaulting to `"Branch 1"`) to a shared `Product` (`product_id`) via the composite key `(restaurant_id, branch, product_id)`.
-  - **Encapsulation (`@quantity_in_stock.setter` & `@reorder_level.setter`):** Enforces numeric stock counts and reorder thresholds per branch.
-  - **Operational Inventory Methods:** Provides `restock(amount)` for receiving supplier deliveries, `consume(amount)` (with insufficient-stock protection) for kitchen usage, and `is_low_stock()` to flag branches needing replenishment.
-
-### 8. Branch-Specific Recipe & Bulk Yield Composition (`recipe_manager.py`)
-
-Different restaurants and even different branches of the same restaurant often prepare the same dish using their own proprietary ingredients, batch sizes, and portion yields. Linking recipes directly to `RestaurantMenuItem` (`menu_item_id`) ensures each branch maintains independent recipe formulations.
-
-#### Architectural Breakdown
-- **Branch-Specific Recipe Mapping (`RecipeItem` in `recipe_manager.py`):**
-  - Links a specific branch's `RestaurantMenuItem` (`menu_item_id`) to a wholesale `Product` (`product_id`), establishing a **Many-to-Many relationship** where one dish uses multiple ingredients and one ingredient is shared across multiple dishes.
-  - **Batch Quantity & Portion Yield Encapsulation (`@quantity_required.setter` & `@portion_yield.setter`):** Supports both single-serving recipes (`portion_yield=1`) and bulk batch recipes (e.g., `portion_yield=5`), validating positive ingredient quantities and yields.
-
-### 9. Kitchen Production & Stock Deduction (`restaurant_production_manager.py`)
-
-Separating order execution from recipe definitions keeps business logic modular and ensures branch stock stays accurate during kitchen service.
-
-#### Architectural Breakdown
-- **Order Preparation Engine (`prepare_order()` in `restaurant_production_manager.py`):**
-  - Connects `RestaurantMenuItem` → `RecipeItem` → `RestaurantInventory` strictly for that order's restaurant and branch.
-  - **Bulk-to-Portion Scaling:** Calculates exact per-order ingredient usage via `(quantity_required / portion_yield) * order_quantity * portion_size`, accurately deducting single-plate orders (`order_quantity=1`) from bulk batch recipes (`portion_yield=5`) as well as half (`0.5`) or large (`1.5`) portions.
-  - **All-or-Nothing Stock Verification:** Validates that all required ingredients exist in that branch's inventory in sufficient quantities before calling `consume()`, preventing partial deductions if any ingredient is short.
+### 11. JSON Persistence & Modular CLI (`lib/services/db_manager.py`, `lib/cli/`, `main.py`)
+- **Path-Safe Storage (`db_manager.py` & `db.json`):** Uses `pathlib.Path` to locate `db.json` reliably at the project root, serializing live domain objects via `save_db()` and reconstructing validated instances via `load_db()`.
+- **Modular Interactive CLI (`recitrak.py`, `restaurant_cli.py`, `main.py`):** Separates top-level navigation (`recitrak.py`), restaurant/inventory/recipe/order workflows (`restaurant_cli.py`), and graceful startup/shutdown (`main.py`), catching `ValueError` exceptions cleanly without crashing.

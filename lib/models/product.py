@@ -1,14 +1,15 @@
 from datetime import datetime
+from lib.utils.validators import validate_greaterthan_zero
 
 class Product:
-
-    def __init__(self, brand_name, item_name, measurement, unit, category, product_id=None):
+    def __init__(self, brand_name, item_name, measurement, unit, category, unit_price, product_id=None):
         self.product_id = product_id or datetime.now().strftime("%Y%m%d%H%M%S%f")
         self.brand_name = brand_name
         self.item_name = item_name
         self.measurement = measurement
         self.unit = unit
         self.category = category
+        self.unit_price = unit_price
 
     @property
     def brand_name(self):
@@ -36,13 +37,7 @@ class Product:
 
     @measurement.setter
     def measurement(self, value):
-        try:
-            numeric_measurement = float(value)
-        except (TypeError, ValueError):
-            raise ValueError("Measurement must be a valid number (e.g., 500).")
-        if numeric_measurement <= 0:
-            raise ValueError("Measurement must be greater than zero.")
-        self._measurement = int(numeric_measurement) if numeric_measurement.is_integer() else numeric_measurement
+        self._measurement = validate_greaterthan_zero(value, "Measurement")
 
     @property
     def unit(self):
@@ -51,7 +46,7 @@ class Product:
     @unit.setter
     def unit(self, value):
         if value is None or not str(value).strip():
-            raise ValueError("Unit of measurement cannot be empty (e.g., ml, kg, g, pcs).")
+            raise ValueError("Unit of measurement cannot be empty.")
         self._unit = str(value).strip()
 
     @property
@@ -64,8 +59,16 @@ class Product:
             raise ValueError("Category cannot be empty.")
         self._category = str(value).strip()
 
+    @property
+    def unit_price(self):
+        return self._unit_price
+
+    @unit_price.setter
+    def unit_price(self, value):
+        self._unit_price = round(float(validate_greaterthan_zero(value, "Unit Price")), 2)
+
     def __str__(self):
         return (
             f"[{self.product_id}] {self.brand_name} - {self.item_name} "
-            f"[{self.category}] ({self.measurement} {self.unit})"
+            f"[{self.category}] ({self.measurement} {self.unit}) | KES {self.unit_price:.2f}"
         )

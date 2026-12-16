@@ -7,7 +7,8 @@
       "branches": [
         "Branch 1 (Highridge)",
         "Branch 2 (Westlands)",
-        "Branch 3 (Thigiri Ridge)"
+        "Branch 3 (Thigiri Ridge)",
+        "Branch 4 (Kilimani)"
       ]
     }
   ],
@@ -68,8 +69,8 @@
     },
     {
       "product_id": "20261215130001000007",
-      "brand_name": "Naivasha Farm Fresh",
-      "item_name": "Ripe Passion & Mango Pulp",
+      "brand_name": "Delmonte Farms",
+      "item_name": "Delmonte Passion & Mango Pulp",
       "measurement": 1,
       "unit": "litres",
       "category": "Fruits",
@@ -113,10 +114,10 @@
     },
     {
       "recipe_id": "20261215130002000003",
-      "dish_name": "Fresh Passion & Mango Juice",
+      "dish_name": "Delmonte Passion & Mango Juice",
       "batch_yield": 1,
       "ingredients": {
-        "Ripe Passion & Mango Pulp": {
+        "Delmonte Passion & Mango Pulp": {
           "quantity": 0.25,
           "unit": "litres"
         }
@@ -150,7 +151,7 @@
     },
     {
       "recipe_id": "20261215130002000003",
-      "dish_name": "Fresh Passion & Mango Juice",
+      "dish_name": "Delmonte Passion & Mango Juice",
       "price": 200.0,
       "serving_portions": 1
     }
@@ -193,7 +194,7 @@
       "reorder_level": 2000
     },
     {
-      "item_name": "Ripe Passion & Mango Pulp",
+      "item_name": "Delmonte Passion & Mango Pulp",
       "unit": "litres",
       "quantity_in_stock": 2,
       "reorder_level": 3

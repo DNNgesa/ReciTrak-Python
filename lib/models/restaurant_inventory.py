@@ -37,11 +37,11 @@ class RestaurantInventory:
     @quantity_in_stock.setter
     def quantity_in_stock(self, value):
         if isinstance(value, bool):
-            raise ValueError("Quantity in stock cannot be negative.")
+            raise ValueError("Quantity in stock must be a valid number.")
         try:
             numeric_qty = float(value)
         except (TypeError, ValueError):
-            raise ValueError("Quantity in stock cannot be negative.")
+            raise ValueError("Quantity in stock must be a valid number.")
         if numeric_qty < 0:
             raise ValueError("Quantity in stock cannot be negative.")
         self._quantity_in_stock = int(numeric_qty) if numeric_qty.is_integer() else round(numeric_qty, 4)
@@ -69,6 +69,15 @@ class RestaurantInventory:
 
     def is_low_stock(self):
         return self.quantity_in_stock <= self.reorder_level
+
+    @classmethod
+    def from_dict(cls, data):
+        return cls(
+            item_name=data["item_name"],
+            unit=data["unit"],
+            quantity_in_stock=data["quantity_in_stock"],
+            reorder_level=data.get("reorder_level"),
+        )
 
     def __str__(self):
         status = "LOW STOCK!" if self.is_low_stock() else "OK"

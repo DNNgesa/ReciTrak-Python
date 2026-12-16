@@ -17,6 +17,16 @@ class Restaurant(Organization):
         self.branches.append(next_branch)
         return next_branch
 
+    @classmethod
+    def from_dict(cls, data):
+        return cls(
+            kra_pin=data["kra_pin"],
+            business_name=data["business_name"],
+            po_box=data["po_box"],
+            location="",
+            branches=data["branches"],
+        )
+
     def __str__(self):
         branches_display = ", ".join(self.branches)
         return f"[{self.kra_pin}] {self.business_name} | Branches: [{branches_display}] | P.O. Box: {self.po_box}"

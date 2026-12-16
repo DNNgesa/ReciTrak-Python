@@ -6,7 +6,6 @@ from lib.models.recipe import Recipe
 from lib.models.menu_item import MenuItem
 from lib.models.restaurant_inventory import RestaurantInventory
 
-
 def save_db(data):
     serialized = {
         "restaurants": [
@@ -62,7 +61,6 @@ def save_db(data):
     with open("db.json", "w", encoding="utf-8") as file:
         json.dump(serialized, file, indent=2)
 
-
 def load_db():
     empty_store = {
         "restaurants": [],
@@ -80,53 +78,9 @@ def load_db():
         return empty_store
 
     return {
-        "restaurants": [
-            Restaurant(
-                kra_pin=r["kra_pin"],
-                business_name=r["business_name"],
-                po_box=r["po_box"],
-                location="",
-                branches=r["branches"],
-            )
-            for r in raw.get("restaurants", [])
-        ],
-        "products": [
-            Product(
-                brand_name=p["brand_name"],
-                item_name=p["item_name"],
-                measurement=p["measurement"],
-                unit=p["unit"],
-                category=p["category"],
-                unit_price=p["unit_price"],
-                product_id=p["product_id"],
-            )
-            for p in raw.get("products", [])
-        ],
-        "recipes": [
-            Recipe(
-                dish_name=rec["dish_name"],
-                batch_yield=rec.get("batch_yield", 1),
-                ingredients=rec.get("ingredients", {}),
-                recipe_id=rec["recipe_id"],
-            )
-            for rec in raw.get("recipes", [])
-        ],
-        "menu_items": [
-            MenuItem(
-                recipe_id=m["recipe_id"],
-                dish_name=m["dish_name"],
-                price=m["price"],
-                serving_portions=m.get("serving_portions", 1),
-            )
-            for m in raw.get("menu_items", [])
-        ],
-        "restaurant_inventory": [
-            RestaurantInventory(
-                item_name=inv["item_name"],
-                unit=inv["unit"],
-                quantity_in_stock=inv["quantity_in_stock"],
-                reorder_level=inv["reorder_level"],
-            )
-            for inv in raw.get("restaurant_inventory", [])
-        ],
+        "restaurants": [Restaurant.from_dict(r) for r in raw.get("restaurants", [])],
+        "products": [Product.from_dict(p) for p in raw.get("products", [])],
+        "recipes": [Recipe.from_dict(rec) for rec in raw.get("recipes", [])],
+        "menu_items": [MenuItem.from_dict(m) for m in raw.get("menu_items", [])],
+        "restaurant_inventory": [RestaurantInventory.from_dict(inv) for inv in raw.get("restaurant_inventory", [])],
     }
